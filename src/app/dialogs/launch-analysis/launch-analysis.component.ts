@@ -118,6 +118,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
   public robustBiasAwareTau = 0.1;
   public robustBiasAwareStudyBiasScores: 'NONE' | 'BAIT_USAGE' | 'STUDY_ATTENTION' = 'BAIT_USAGE';
   public robustBiasAwareGamma = 1.0;
+  public robustBiasAwareCustomEdges: boolean;
 
   public maxTasks = MAX_TASKS;
 
@@ -129,6 +130,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
     this.proximityCustomEdges = this.drugstoneConfig.config.customEdges.default;
     this.betweennessCustomEdges = this.drugstoneConfig.config.customEdges.default;
     this.multisteinerCustomEdges = this.drugstoneConfig.config.customEdges.default;
+    this.robustBiasAwareCustomEdges = this.drugstoneConfig.config.customEdges.default;
     this.loadPathways();
   }
 
@@ -301,6 +303,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
       parameters.tau = this.robustBiasAwareTau;
       parameters.study_bias_scores = this.robustBiasAwareStudyBiasScores;
       parameters.gamma = this.robustBiasAwareGamma;
+      parameters.custom_edges = this.robustBiasAwareCustomEdges;
     } else if (this.algorithm === 'pathway-enrichment') {
       parameters.alpha = this.alpha;
       parameters.kegg = this.pathways.find(pathway => pathway.label === 'KEGG').selected;

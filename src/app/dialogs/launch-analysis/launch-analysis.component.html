@@ -1187,6 +1187,23 @@
                   Range: [0, 1]. Default: 1.00.
                 </p>
               </div>
+              @if (drugstoneConfig.config.customEdges.selectable) {
+                <div class="field">
+                  <label class="label">Include all displayed edges</label>
+                  <app-toggle
+                    textOn="Include"
+                    textOff="Ignore"
+                    tooltipOn="Use all edges from the visualized network and the Drugst.One database."
+                    tooltipOff="Use only Drugst.One edges."
+                    [(value)]="robustBiasAwareCustomEdges"
+                  >
+                  </app-toggle>
+                  <p class="has-text-info is-size-7">
+                    Include PPI edges from displayed network in the algorithms or
+                    use only edges from the Drugst.One database.
+                  </p>
+                </div>
+              }
               @if (!areRobustBiasAwareParametersValid()) {
                 <p class="has-text-danger is-size-7">
                   Enter valid values for all ROBUST-bias-aware parameters before launching.
