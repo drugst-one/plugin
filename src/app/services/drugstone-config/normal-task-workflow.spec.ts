@@ -80,9 +80,11 @@ describe('Normal plugin tasks without URL parameters', () => {
     };
     const dialog = new LaunchAnalysisComponent(analysis as any, config,
       {activeNetwork: {inputNetwork: network, getResetInputNetwork: () => copy(network)}} as any,
-      {logMessage: () => {}} as any, {} as any);
+      {logMessage: () => {}} as any, {getPathwaySources: () => Promise.resolve([])} as any);
+    dialog.ngOnInit();
     dialog.target = 'drug-target';
     dialog.algorithm = 'robust-bias-aware';
+    expect(dialog.robustBiasAwareCustomEdges).toBe(config.config.customEdges.default);
     expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
     dialog.robustBiasAwareAlpha = 0.5;
     dialog.robustBiasAwareBeta = 0.8;
@@ -90,6 +92,7 @@ describe('Normal plugin tasks without URL parameters', () => {
     dialog.robustBiasAwareTau = 0.2;
     dialog.robustBiasAwareStudyBiasScores = 'STUDY_ATTENTION';
     dialog.robustBiasAwareGamma = 0.7;
+    dialog.robustBiasAwareCustomEdges = false;
     expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
     dialog.robustBiasAwareTau = 0;
     expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
@@ -110,6 +113,7 @@ describe('Normal plugin tasks without URL parameters', () => {
         tau: 0.2,
         study_bias_scores: 'STUDY_ATTENTION',
         gamma: 0.7,
+        custom_edges: false,
       }),
     });
 
