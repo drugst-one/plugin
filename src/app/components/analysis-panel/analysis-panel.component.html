@@ -271,8 +271,32 @@
                     }
                     @if (task.info.parameters.alpha !== undefined) {
                       <tr>
-                        <td>Adjusted p-value cutoff</td>
+                        <td>{{ task.info.algorithm === 'robust-bias-aware' ? 'Alpha' : 'Adjusted p-value cutoff' }}</td>
                         <td>{{ task.info.parameters.alpha }}</td>
+                      </tr>
+                    }
+                    @if (task.info.algorithm === 'robust-bias-aware' && task.info.parameters.beta !== undefined) {
+                      <tr>
+                        <td>Beta</td>
+                        <td>{{ task.info.parameters.beta }}</td>
+                      </tr>
+                    }
+                    @if (task.info.algorithm === 'robust-bias-aware' && task.info.parameters.tau !== undefined) {
+                      <tr>
+                        <td>Tau</td>
+                        <td>{{ task.info.parameters.tau }}</td>
+                      </tr>
+                    }
+                    @if (task.info.algorithm === 'robust-bias-aware' && task.info.parameters.studyBiasScores !== undefined) {
+                      <tr>
+                        <td>Study bias scores</td>
+                        <td>{{ task.info.parameters.studyBiasScores }}</td>
+                      </tr>
+                    }
+                    @if (task.info.algorithm === 'robust-bias-aware' && task.info.parameters.gamma !== undefined) {
+                      <tr>
+                        <td>Gamma</td>
+                        <td>{{ task.info.parameters.gamma }}</td>
                       </tr>
                     }
                     @if (task.info.parameters.kegg === true) {

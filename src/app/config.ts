@@ -239,7 +239,7 @@ export const defaultConfig: IConfig = {
   customLinks: {}, // { test: 'test link', test2: 'test2 link' }
   algorithms: {
     drug: ['trustrank', 'closeness', 'degree', 'proximity', 'closeness', 'harmonic'],
-    'drug-target': ['trustrank', 'multisteiner', 'keypathwayminer', 'degree', 'closeness', 'harmonic', 'betweenness', 'first-neighbor'],
+    'drug-target': ['trustrank', 'multisteiner', 'robust-bias-aware', 'keypathwayminer', 'degree', 'closeness', 'harmonic', 'betweenness', 'first-neighbor'],
     gene: ['pathway-enrichment'], clustering: ['louvain-clustering', 'leiden-clustering']
   },
   nodeGroups: {

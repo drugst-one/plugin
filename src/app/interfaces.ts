@@ -303,6 +303,7 @@ export type AlgorithmType =
   'trustrank'
   | 'keypathwayminer'
   | 'multisteiner'
+  | 'robust-bias-aware'
   | 'closeness'
   | 'harmonic'
   | 'degree'

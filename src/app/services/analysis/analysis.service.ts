@@ -14,6 +14,7 @@ export type AlgorithmType =
   'trustrank'
   | 'keypathwayminer'
   | 'multisteiner'
+  | 'robust-bias-aware'
   | 'closeness'
   | 'harmonic'
   | 'degree'
@@ -29,6 +30,7 @@ export const algorithmNames = {
   trustrank: 'TrustRank',
   keypathwayminer: 'KeyPathwayMiner',
   multisteiner: 'Multi-Steiner',
+  'robust-bias-aware': 'ROBUST-bias-aware',
   closeness: 'Closeness Centrality',
   harmonic: 'Harmonic Centrality',
   degree: 'Degree Centrality',
@@ -57,6 +59,7 @@ export const NETWORK_PROXIMITY: Algorithm = {slug: 'proximity', name: algorithmN
 export const BETWEENNESS_CENTRALITY: Algorithm = {slug: 'betweenness', name: algorithmNames.betweenness};
 export const KEYPATHWAYMINER: Algorithm = {slug: 'keypathwayminer', name: algorithmNames.keypathwayminer};
 export const MULTISTEINER: Algorithm = {slug: 'multisteiner', name: algorithmNames.multisteiner};
+export const ROBUST_BIAS_AWARE: Algorithm = {slug: 'robust-bias-aware', name: algorithmNames['robust-bias-aware']};
 export const PATHWAYENRICHMENT: Algorithm = {slug: 'pathway-enrichment', name: algorithmNames['pathway-enrichment']};
 export const LOUVAINCLUSTERING: Algorithm = { slug: 'louvain-clustering', name: algorithmNames['louvain-clustering'] };
 export const LEIDENCLUSTERING: Algorithm = { slug: 'leiden-clustering', name: algorithmNames['leiden-clustering'] };

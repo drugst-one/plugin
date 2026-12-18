@@ -1104,6 +1104,113 @@
               }
             </div>
           }
+          @if (algorithm === 'robust-bias-aware') {
+            <div>
+              <div class="box">
+                <article class="media">
+                  <div class="media-left">
+                    <app-fa-solid-icon icon="info"></app-fa-solid-icon>
+                  </div>
+                  <div class="media-content">
+                    <div class="content">
+                      <h6 class="is-6">About ROBUST-bias-aware</h6>
+                      <p>
+                        ROBUST-bias-aware extends the ROBUST algorithm building on the price-collecting steiner tree model
+                        and extends it with bias-aware edge costs that aim to reduce study bias in protein-protein networks.
+                        <br>(S. Sarkar, M. Lucchetta, A. Maier, M. M. Abdrabbou, J. Baumbach, M. List, M. H. Schaefer,
+                        D. B. Blumenthal: <em>Online bias-aware disease module mining with ROBUST-Web</em>,
+                        <strong>Bioinformatics 35(6)</strong>, 26 May 2023,
+                        <a href="https://doi.org/10.1093/bioinformatics/btad345" target="_blank" rel="noopener noreferrer">
+                          https://doi.org/10.1093/bioinformatics/btad345</a>)
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="field">
+                <label class="label" for="robust-bias-aware-alpha">Alpha</label>
+                <div class="control">
+                  <input id="robust-bias-aware-alpha" class="input" type="number" step="0.01" min="0" max="1"
+                    [(ngModel)]="robustBiasAwareAlpha" />
+                </div>
+                <p class="has-text-info is-size-7">Initial fraction for ROBUST. Range: [0, 1]. Default: 0.25.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="robust-bias-aware-beta">Beta</label>
+                <div class="control">
+                  <input id="robust-bias-aware-beta" class="input" type="number" step="0.01" min="0" max="1"
+                    [(ngModel)]="robustBiasAwareBeta" />
+                </div>
+                <p class="has-text-info is-size-7">Reduction factor for ROBUST. Range: [0, 1]. Default: 0.90.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="robust-bias-aware-numtrees">Number of Steiner trees</label>
+                <div class="control">
+                  <input id="robust-bias-aware-numtrees" class="input" type="number" step="1" min="1"
+                    [(ngModel)]="robustBiasAwareNumTrees" />
+                </div>
+                <p class="has-text-info is-size-7">Must be a positive integer. Default: 30.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="robust-bias-aware-tau">Tau</label>
+                <div class="control">
+                  <input id="robust-bias-aware-tau" class="input" type="number" step="0.01" min="0" max="1"
+                    [(ngModel)]="robustBiasAwareTau" />
+                </div>
+                <p class="has-text-info is-size-7">
+                  Minimum fraction of trees containing a node for it to be considered robust. Range: (0, 1]. Default: 0.1.
+                </p>
+              </div>
+              <div class="field">
+                <label class="label" for="robust-bias-aware-study-bias-scores">Study bias scores</label>
+                <div class="control">
+                  <div class="select">
+                    <select id="robust-bias-aware-study-bias-scores" [(ngModel)]="robustBiasAwareStudyBiasScores">
+                      <option value="NONE">NONE</option>
+                      <option value="BAIT_USAGE">BAIT_USAGE</option>
+                      <option value="STUDY_ATTENTION">STUDY_ATTENTION</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="has-text-info is-size-7">
+                  Specifies the edge weight function used by ROBUST Options: NONE, BAIT_USAGE, or STUDY_ATTENTION. Default: BAIT_USAGE.
+                </p>
+              </div>
+              <div class="field">
+                <label class="label" for="robust-bias-aware-gamma">Gamma</label>
+                <div class="control">
+                  <input id="robust-bias-aware-gamma" class="input" type="number" step="0.01" min="0" max="1"
+                    [(ngModel)]="robustBiasAwareGamma" />
+                </div>
+                <p class="has-text-info is-size-7">
+                  Controls how much study-bias data is used (0 disables correction; 1 fully leverages it).
+                  Range: [0, 1]. Default: 1.00.
+                </p>
+              </div>
+              @if (drugstoneConfig.config.customEdges.selectable) {
+                <div class="field">
+                  <label class="label">Include all displayed edges</label>
+                  <app-toggle
+                    textOn="Include"
+                    textOff="Ignore"
+                    tooltipOn="Use all edges from the visualized network and the Drugst.One database."
+                    tooltipOff="Use only Drugst.One edges."
+                    [(value)]="robustBiasAwareCustomEdges"
+                  >
+                  </app-toggle>
+                  <p class="has-text-info is-size-7">
+                    Include PPI edges from displayed network in the algorithms or
+                    use only edges from the Drugst.One database.
+                  </p>
+                </div>
+              }
+              @if (!areRobustBiasAwareParametersValid()) {
+                <p class="has-text-danger is-size-7">
+                  Enter valid values for all ROBUST-bias-aware parameters before launching.
+                </p>
+              }
+            </div>
+          }
         </div>
       </div>
     </section>
@@ -1115,7 +1222,7 @@
         pTooltip="Run the analysis."
         [tooltipStyleClass]="'drgstn drgstn-tooltip drgstn-tooltip-top'"
         tooltipPosition="top"
-        [disabled]="!analysis.canLaunchTask() || !isAnySelected()"
+        [disabled]="!analysis.canLaunchTask() || !isAnySelected() || (algorithm === 'robust-bias-aware' && !areRobustBiasAwareParametersValid())"
       >
         <app-fa-solid-icon icon="rocket"></app-fa-solid-icon>
         <span> Launch </span>
