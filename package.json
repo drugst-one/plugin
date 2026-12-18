@@ -76,16 +76,15 @@
   },
   "overrides": {
     "@angular-builders/custom-webpack": {
-      "vite": "7.3.8",
-      "uuid": "11.1.1"
-    },
-    "@angular-devkit/build-angular": {
-      "uuid": "11.1.1"
+      "vite": "7.3.8"
     },
     "webpack-dev-server": "5.2.6",
-    "websocket-driver": "0.8.0",
+    "websocket-driver": "0.8.2",
     "esbuild": "0.28.1",
     "piscina": "5.3.2",
-    "minimatch": "11.0.8"
+    "minimatch": "11.0.10",
+    "glob": "14.0.6",
+    "uuid": "11.1.1",
+    "terser": "5.51.3"
   }
 }
