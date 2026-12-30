@@ -45,4 +45,26 @@ export class ProtTableComponent implements OnInit {
     return this.tableProteins.some(row => row.properties && row.properties.rank !== undefined);
   }
 
+  getDiamondRank(row: any): number | undefined {
+    if (!row?.properties) {
+      return undefined;
+    }
+    return row.properties.diamondRank !== undefined ? row.properties.diamondRank : row.properties.diamond_rank;
+  }
+
+  getDiamondPValue(row: any): number | undefined {
+    if (!row?.properties) {
+      return undefined;
+    }
+    return row.properties.pHyper !== undefined ? row.properties.pHyper : row.properties.p_hyper;
+  }
+
+  hasDiamondRank(): boolean {
+    return this.tableProteins.some(row => this.getDiamondRank(row) !== undefined);
+  }
+
+  hasDiamondPValue(): boolean {
+    return this.tableProteins.some(row => this.getDiamondPValue(row) !== undefined);
+  }
+
 }
