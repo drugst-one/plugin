@@ -576,6 +576,11 @@ export class AnalysisPanelComponent implements OnInit, OnChanges, AfterViewInit 
       this.tableProteinScoreTooltip =
         'ROBUST significance: fraction of computed prize-collecting Steiner trees in which the protein occurs. ' +
         'The higher the score, the more robustly the protein is supported by the disease module.';
+    } else if (this.task.info.algorithm === 'diamond') {
+      this.tableProteinScoreTooltip =
+        'DIAMOnD hypergeometric p-value (p_hyper) shown as the score: measures connectivity significance to the ' +
+        'disease module at the iteration the protein was added (lower p-value = stronger significance). ' +
+        'Rows are sorted by default by DIAMOnD addition rank.';
     } else if (this.task.info.algorithm === 'pathway-enrichment') {
       this.analysis.inPathwayAnalysis = true;
     }
@@ -766,8 +771,25 @@ export class AnalysisPanelComponent implements OnInit, OnChanges, AfterViewInit 
                 this.tableSelectedProteins.push(r);
               }
             });
+            if (this.task.info.algorithm === 'diamond') {
+              // Sort DIAMOnD proteins by their 1-based agglomeration rank (seeds/unranked nodes placed after ranked proteins)
+              // and preserve the exact DIAMOnD rank instead of recomputing ranks from descending score values.
+              this.tableProteins.sort((a, b) => {
+                const rankA = typeof a.properties?.diamondRank === 'number' ? a.properties.diamondRank
+                  : (typeof a.properties?.diamond_rank === 'number' ? a.properties.diamond_rank : Number.POSITIVE_INFINITY);
+                const rankB = typeof b.properties?.diamondRank === 'number' ? b.properties.diamondRank
+                  : (typeof b.properties?.diamond_rank === 'number' ? b.properties.diamond_rank : Number.POSITIVE_INFINITY);
+                return rankA - rankB;
+              });
+              this.tableProteins.forEach((protein) => {
+                const diamondRank = typeof protein.properties?.diamondRank === 'number' ? protein.properties.diamondRank
+                  : (typeof protein.properties?.diamond_rank === 'number' ? protein.properties.diamond_rank : undefined);
+                protein.rank = diamondRank;
+              });
+            } else {
             this.tableProteins.sort((a, b) => b.score - a.score);
             this.rankTable(this.tableProteins);
+            }
             this.syncAlgorithmScoreProperties();
 
             this.tableHasScores = ['trustrank', 'closeness', 'harmonic', 'degree', 'betweenness', 'quick', 'super', 'robust-bias-aware', 'robust']

@@ -275,9 +275,15 @@
                         <td>{{ task.info.parameters.hubPenalty }}</td>
                       </tr>
                     }
+                    @if (task.info.algorithm === 'diamond' && task.info.parameters.n !== undefined) {
+                      <tr>
+                        <td>Number of added nodes (n)</td>
+                        <td>{{ task.info.parameters.n }}</td>
+                      </tr>
+                    }
                     @if (task.info.parameters.alpha !== undefined) {
                       <tr>
-                        <td>{{ (task.info.algorithm === 'robust-bias-aware' || task.info.algorithm === 'robust') ? 'Alpha' : 'Adjusted p-value cutoff' }}</td>
+                        <td>{{ (task.info.algorithm === 'robust-bias-aware' || task.info.algorithm === 'robust') ? 'Alpha' : (task.info.algorithm === 'diamond' ? 'Seed weight (alpha)' : 'Adjusted p-value cutoff') }}</td>
                         <td>{{ task.info.parameters.alpha }}</td>
                       </tr>
                     }

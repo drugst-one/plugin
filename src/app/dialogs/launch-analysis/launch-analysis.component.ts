@@ -4,7 +4,7 @@ import {
   DEGREE_CENTRALITY,
   FIRSTNEIGHBOR,
   KEYPATHWAYMINER, LEIDENCLUSTERING, LOUVAINCLUSTERING, MAX_TASKS,
-  MULTISTEINER, NETWORK_PROXIMITY, ROBUST_BIAS_AWARE, ROBUST,
+  MULTISTEINER, NETWORK_PROXIMITY, ROBUST_BIAS_AWARE, ROBUST, DIAMOND,
   PATHWAYENRICHMENT,
   TRUSTRANK, algorithmNames
 } from '../../services/analysis/analysis.service';
@@ -127,6 +127,11 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
   public robustTau = 0.1;
   public robustCustomEdges: boolean;
 
+  // DIAMOnD parameters
+  public diamondN = 200;
+  public diamondAlpha = 1;
+  public diamondCustomEdges: boolean;
+
   public maxTasks = MAX_TASKS;
 
   ngOnInit(): void {
@@ -139,12 +144,13 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
     this.multisteinerCustomEdges = this.drugstoneConfig.config.customEdges.default;
     this.robustBiasAwareCustomEdges = this.drugstoneConfig.config.customEdges.default;
     this.robustCustomEdges = this.drugstoneConfig.config.customEdges.default;
+    this.diamondCustomEdges = this.drugstoneConfig.config.customEdges.default;
     this.loadPathways();
   }
 
   ngOnChanges(changes: SimpleChanges<LaunchAnalysisComponent>): void {
     if (this.target === 'drug-target') {
-      this.algorithms = [MULTISTEINER, ROBUST_BIAS_AWARE, ROBUST, KEYPATHWAYMINER, TRUSTRANK, CLOSENESS_CENTRALITY, HARMONIC_CENTRALITY, DEGREE_CENTRALITY, BETWEENNESS_CENTRALITY, FIRSTNEIGHBOR];
+      this.algorithms = [MULTISTEINER, ROBUST_BIAS_AWARE, ROBUST, DIAMOND, KEYPATHWAYMINER, TRUSTRANK, CLOSENESS_CENTRALITY, HARMONIC_CENTRALITY, DEGREE_CENTRALITY, BETWEENNESS_CENTRALITY, FIRSTNEIGHBOR];
     } else if (this.target === 'drug') {
       this.algorithms = [TRUSTRANK, CLOSENESS_CENTRALITY, HARMONIC_CENTRALITY, DEGREE_CENTRALITY, NETWORK_PROXIMITY];
     } else if (this.target === 'gene') {
@@ -186,7 +192,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
     return isSeedValid
       && isUnitInterval(this.robustBiasAwareAlpha)
       && isUnitInterval(this.robustBiasAwareBeta)
-      && Number.isInteger(this.robustBiasAwareNumTrees) && this.robustBiasAwareNumTrees > 0
+      && Number.isInteger(this.robustBiasAwareNumTrees) && this.robustBiasAwareNumTrees > 0 && this.robustBiasAwareNumTrees <= 500
       && Number.isFinite(this.robustBiasAwareTau) && this.robustBiasAwareTau > 0 && this.robustBiasAwareTau <= 1
       && isUnitInterval(this.robustBiasAwareGamma);
   }
@@ -201,12 +207,20 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
       && Number.isFinite(this.robustTau) && this.robustTau > 0 && this.robustTau <= 1;
   }
 
+  public areDiamondParametersValid(): boolean {
+    return Number.isInteger(this.diamondN) && this.diamondN >= 1 && this.diamondN <= 1000
+      && Number.isInteger(this.diamondAlpha) && this.diamondAlpha >= 1 && this.diamondAlpha <= 100;
+  }
+
   public areSelectedAlgorithmParametersValid(): boolean {
     if (this.algorithm === 'robust-bias-aware') {
       return this.areRobustBiasAwareParametersValid();
     }
     if (this.algorithm === 'robust') {
       return this.areRobustParametersValid();
+    }
+    if (this.algorithm === 'diamond') {
+      return this.areDiamondParametersValid();
     }
     return true;
   }
@@ -346,6 +360,10 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
       parameters.num_trees = this.robustNumTrees;
       parameters.tau = this.robustTau;
       parameters.custom_edges = this.robustCustomEdges;
+    } else if (this.algorithm === 'diamond') {
+      parameters.n = this.diamondN;
+      parameters.alpha = this.diamondAlpha;
+      parameters.custom_edges = this.diamondCustomEdges;
     } else if (this.algorithm === 'pathway-enrichment') {
       parameters.alpha = this.alpha;
       parameters.kegg = this.pathways.find(pathway => pathway.label === 'KEGG').selected;

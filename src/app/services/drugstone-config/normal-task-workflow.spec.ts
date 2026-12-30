@@ -103,6 +103,9 @@ describe('Normal plugin tasks without URL parameters', () => {
     dialog.robustBiasAwareGamma = 0.7;
     dialog.robustBiasAwareCustomEdges = false;
     expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
+    dialog.robustBiasAwareNumTrees = 501;
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.robustBiasAwareNumTrees = 10;
     dialog.robustBiasAwareTau = 0;
     expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
     dialog.robustBiasAwareTau = 0.2;
@@ -192,6 +195,57 @@ describe('Normal plugin tasks without URL parameters', () => {
     dialog.onSeedChange('7');
     await dialog.startTask();
     expect(saved.parameters.seed).toBe(7);
+  });
+
+  it('starts DIAMOnD with the selected seeds, current network, and all parameters (without seed)', async () => {
+    const config = new DrugstoneConfigService();
+    const node = {id: 'A1BG', _group: 'default', group: 'default'};
+    const network = {nodes: [node], edges: []};
+    let saved: any;
+    const analysis = {
+      getSelection: () => [{id: node.id, data: node}], resetSelection: () => {},
+      startAnalysis: jasmine.createSpy('startAnalysis').and.callFake(async (algorithm, target, parameters) => {
+        saved = copy({algorithm, target, parameters});
+        return 'diamond-task';
+      })
+    };
+    const dialog = new LaunchAnalysisComponent(analysis as any, config,
+      {activeNetwork: {inputNetwork: network, getResetInputNetwork: () => copy(network)}} as any,
+      {logMessage: () => {}} as any, {getPathwaySources: () => Promise.resolve([])} as any);
+    dialog.ngOnInit();
+    dialog.target = 'drug-target';
+    dialog.algorithm = 'diamond';
+    expect(dialog.diamondCustomEdges).toBe(config.config.customEdges.default);
+    expect(dialog.areDiamondParametersValid()).toBeTrue();
+    expect(dialog.areSelectedAlgorithmParametersValid()).toBeTrue();
+    dialog.diamondN = 1001;
+    expect(dialog.areDiamondParametersValid()).toBeFalse();
+    dialog.diamondN = 0;
+    expect(dialog.areDiamondParametersValid()).toBeFalse();
+    dialog.diamondN = 150;
+    dialog.diamondAlpha = 0;
+    expect(dialog.areDiamondParametersValid()).toBeFalse();
+    dialog.diamondAlpha = 101;
+    expect(dialog.areDiamondParametersValid()).toBeFalse();
+    dialog.diamondAlpha = 2;
+    dialog.diamondCustomEdges = false;
+    expect(dialog.areDiamondParametersValid()).toBeTrue();
+
+    await dialog.startTask();
+
+    expect(config.config.algorithms['drug-target']).toContain('diamond');
+    expect(saved.parameters.seed).toBeUndefined();
+    expect(saved).toEqual({
+      algorithm: 'diamond',
+      target: 'drug-target',
+      parameters: jasmine.objectContaining({
+        seeds: ['A1BG'],
+        input_network: {nodes: [node], edges: []},
+        n: 150,
+        alpha: 2,
+        custom_edges: false,
+      }),
+    });
   });
 
   it('retains task context and custom settings when changing the identifier in the result menu', async () => {
