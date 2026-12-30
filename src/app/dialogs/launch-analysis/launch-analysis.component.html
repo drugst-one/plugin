@@ -1157,10 +1157,10 @@
               <div class="field">
                 <label class="label" for="robust-bias-aware-numtrees">Number of Steiner trees</label>
                 <div class="control">
-                  <input id="robust-bias-aware-numtrees" class="input" type="number" step="1" min="1" max="500"
+                  <input id="robust-bias-aware-numtrees" class="input" type="number" step="1" min="1" max="100"
                     [(ngModel)]="robustBiasAwareNumTrees" />
                 </div>
-                <p class="has-text-info is-size-7">Positive integer up to 500. Default: 30.</p>
+                <p class="has-text-info is-size-7">Positive integer up to 100. Default: 30.</p>
               </div>
               <div class="field">
                 <label class="label" for="robust-bias-aware-tau">Tau</label>
@@ -1275,10 +1275,10 @@
               <div class="field">
                 <label class="label" for="robust-numtrees">Number of Steiner trees</label>
                 <div class="control">
-                  <input id="robust-numtrees" class="input" type="number" step="1" min="1" max="500"
+                  <input id="robust-numtrees" class="input" type="number" step="1" min="1" max="100"
                     [(ngModel)]="robustNumTrees" />
                 </div>
-                <p class="has-text-info is-size-7">Positive integer up to 500. Default: 30.</p>
+                <p class="has-text-info is-size-7">Positive integer up to 100. Default: 30.</p>
               </div>
               <div class="field">
                 <label class="label" for="robust-tau">Tau</label>
@@ -1341,11 +1341,11 @@
               <div class="field">
                 <label class="label" for="diamond-n">Number of added nodes (n)</label>
                 <div class="control">
-                  <input id="diamond-n" class="input" type="number" step="1" min="1" max="1000"
+                  <input id="diamond-n" class="input" type="number" step="1" min="1" max="250"
                     [(ngModel)]="diamondN" />
                 </div>
                 <p class="has-text-info is-size-7">
-                  Number of new proteins iteratively added to the disease module. Integer in [1, 1000]. Default: 200.
+                  Number of new proteins iteratively added to the disease module. Integer in [1, 250]. Default: 50.
                 </p>
               </div>
               <div class="field">

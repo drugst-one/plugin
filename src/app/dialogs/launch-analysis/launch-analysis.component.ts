@@ -128,7 +128,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
   public robustCustomEdges: boolean;
 
   // DIAMOnD parameters
-  public diamondN = 200;
+  public diamondN = 50;
   public diamondAlpha = 1;
   public diamondCustomEdges: boolean;
 
@@ -192,7 +192,7 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
     return isSeedValid
       && isUnitInterval(this.robustBiasAwareAlpha)
       && isUnitInterval(this.robustBiasAwareBeta)
-      && Number.isInteger(this.robustBiasAwareNumTrees) && this.robustBiasAwareNumTrees > 0 && this.robustBiasAwareNumTrees <= 500
+      && Number.isInteger(this.robustBiasAwareNumTrees) && this.robustBiasAwareNumTrees > 0 && this.robustBiasAwareNumTrees <= 100
       && Number.isFinite(this.robustBiasAwareTau) && this.robustBiasAwareTau > 0 && this.robustBiasAwareTau <= 1
       && isUnitInterval(this.robustBiasAwareGamma);
   }
@@ -203,12 +203,12 @@ export class LaunchAnalysisComponent implements OnInit, OnChanges {
     return isSeedValid
       && isUnitInterval(this.robustAlpha)
       && isUnitInterval(this.robustBeta)
-      && Number.isInteger(this.robustNumTrees) && this.robustNumTrees > 0 && this.robustNumTrees <= 500
+      && Number.isInteger(this.robustNumTrees) && this.robustNumTrees > 0 && this.robustNumTrees <= 100
       && Number.isFinite(this.robustTau) && this.robustTau > 0 && this.robustTau <= 1;
   }
 
   public areDiamondParametersValid(): boolean {
-    return Number.isInteger(this.diamondN) && this.diamondN >= 1 && this.diamondN <= 1000
+    return Number.isInteger(this.diamondN) && this.diamondN >= 1 && this.diamondN <= 250
       && Number.isInteger(this.diamondAlpha) && this.diamondAlpha >= 1 && this.diamondAlpha <= 100;
   }
 
