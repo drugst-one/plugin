@@ -15,6 +15,7 @@ export type AlgorithmType =
   | 'keypathwayminer'
   | 'multisteiner'
   | 'robust-bias-aware'
+  | 'robust'
   | 'closeness'
   | 'harmonic'
   | 'degree'
@@ -31,6 +32,7 @@ export const algorithmNames = {
   keypathwayminer: 'KeyPathwayMiner',
   multisteiner: 'Multi-Steiner',
   'robust-bias-aware': 'ROBUST-bias-aware',
+  robust: 'ROBUST',
   closeness: 'Closeness Centrality',
   harmonic: 'Harmonic Centrality',
   degree: 'Degree Centrality',
@@ -60,6 +62,7 @@ export const BETWEENNESS_CENTRALITY: Algorithm = {slug: 'betweenness', name: alg
 export const KEYPATHWAYMINER: Algorithm = {slug: 'keypathwayminer', name: algorithmNames.keypathwayminer};
 export const MULTISTEINER: Algorithm = {slug: 'multisteiner', name: algorithmNames.multisteiner};
 export const ROBUST_BIAS_AWARE: Algorithm = {slug: 'robust-bias-aware', name: algorithmNames['robust-bias-aware']};
+export const ROBUST: Algorithm = {slug: 'robust', name: algorithmNames.robust};
 export const PATHWAYENRICHMENT: Algorithm = {slug: 'pathway-enrichment', name: algorithmNames['pathway-enrichment']};
 export const LOUVAINCLUSTERING: Algorithm = { slug: 'louvain-clustering', name: algorithmNames['louvain-clustering'] };
 export const LEIDENCLUSTERING: Algorithm = { slug: 'leiden-clustering', name: algorithmNames['leiden-clustering'] };
@@ -647,8 +650,16 @@ export class AnalysisService {
     });
   }
 
-  public canLaunchTask(): boolean {
-    return this.canLaunchNewTask;
+  public canLaunchTask(algorithm?: AlgorithmType | QuickAlgorithmType, algorithmParametersValid = true): boolean {
+    if (!this.canLaunchNewTask) {
+      return false;
+    }
+
+    if (algorithm === 'robust-bias-aware' || algorithm === 'robust') {
+      return algorithmParametersValid;
+    } else {
+      return true;
+    }
   }
 
   startWatching() {

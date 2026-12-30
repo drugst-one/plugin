@@ -572,10 +572,7 @@ export class AnalysisPanelComponent implements OnInit, OnChanges, AfterViewInit 
       this.tableProteinScoreTooltip =
         'Empirical z-score of mean minimum distance between the drug’s targets and the seeds. ' +
         'The lower the score, the more relevant the drug.';
-    } else if (this.task.info.algorithm === 'robust-bias-aware') {
-      this.tableDrugScoreTooltip =
-        'ROBUST significance: fraction of computed prize-collecting Steiner trees in which the protein occurs. ' +
-        'The higher the score, the more robustly the protein is supported by the disease module.';
+    } else if (this.task.info.algorithm === 'robust-bias-aware' || this.task.info.algorithm === 'robust') {
       this.tableProteinScoreTooltip =
         'ROBUST significance: fraction of computed prize-collecting Steiner trees in which the protein occurs. ' +
         'The higher the score, the more robustly the protein is supported by the disease module.';
@@ -773,7 +770,7 @@ export class AnalysisPanelComponent implements OnInit, OnChanges, AfterViewInit 
             this.rankTable(this.tableProteins);
             this.syncAlgorithmScoreProperties();
 
-            this.tableHasScores = ['trustrank', 'closeness', 'harmonic', 'degree', 'betweenness', 'quick', 'super', 'robust-bias-aware']
+            this.tableHasScores = ['trustrank', 'closeness', 'harmonic', 'degree', 'betweenness', 'quick', 'super', 'robust-bias-aware', 'robust']
               .indexOf(this.task.info.algorithm) !== -1;
             if (this.tableHasScores) {
               this.toggleNormalization(true);

@@ -86,6 +86,15 @@ describe('Normal plugin tasks without URL parameters', () => {
     dialog.algorithm = 'robust-bias-aware';
     expect(dialog.robustBiasAwareCustomEdges).toBe(config.config.customEdges.default);
     expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
+    dialog.onSeedChange('-1');
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.onSeedChange('1.5');
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.onSeedChange('4294967296');
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeFalse();
+    dialog.onSeedChange(null);
+    expect(dialog.seed).toBeNull();
+    expect(dialog.areRobustBiasAwareParametersValid()).toBeTrue();
     dialog.robustBiasAwareAlpha = 0.5;
     dialog.robustBiasAwareBeta = 0.8;
     dialog.robustBiasAwareNumTrees = 10;
@@ -101,6 +110,7 @@ describe('Normal plugin tasks without URL parameters', () => {
     await dialog.startTask();
 
     expect(config.config.algorithms['drug-target']).toContain('robust-bias-aware');
+    expect(saved.parameters.seed).toBeUndefined();
     expect(saved).toEqual({
       algorithm: 'robust-bias-aware',
       target: 'drug-target',
@@ -117,6 +127,71 @@ describe('Normal plugin tasks without URL parameters', () => {
       }),
     });
 
+    dialog.onSeedChange('42');
+    dialog.robustBiasAwareStudyBiasScores = 'None';
+    await dialog.startTask();
+    expect(saved.parameters.seed).toBe(42);
+    expect(saved.parameters.study_bias_scores).toBe('None');
+  });
+
+  it('starts ROBUST with the selected seeds, current network, and all parameters', async () => {
+    const config = new DrugstoneConfigService();
+    const node = {id: 'A1BG', _group: 'default', group: 'default'};
+    const network = {nodes: [node], edges: []};
+    let saved: any;
+    const analysis = {
+      getSelection: () => [{id: node.id, data: node}], resetSelection: () => {},
+      startAnalysis: jasmine.createSpy('startAnalysis').and.callFake(async (algorithm, target, parameters) => {
+        saved = copy({algorithm, target, parameters});
+        return 'robust-vanilla-task';
+      })
+    };
+    const dialog = new LaunchAnalysisComponent(analysis as any, config,
+      {activeNetwork: {inputNetwork: network, getResetInputNetwork: () => copy(network)}} as any,
+      {logMessage: () => {}} as any, {getPathwaySources: () => Promise.resolve([])} as any);
+    dialog.ngOnInit();
+    dialog.target = 'drug-target';
+    dialog.algorithm = 'robust';
+    expect(dialog.robustCustomEdges).toBe(config.config.customEdges.default);
+    expect(dialog.areRobustParametersValid()).toBeTrue();
+    expect(dialog.areSelectedAlgorithmParametersValid()).toBeTrue();
+    dialog.onSeedChange('-1');
+    expect(dialog.areRobustParametersValid()).toBeFalse();
+    dialog.onSeedChange(null);
+    dialog.robustAlpha = 0.4;
+    dialog.robustBeta = 0.85;
+    dialog.robustNumTrees = 20;
+    dialog.robustTau = 0.25;
+    dialog.robustCustomEdges = false;
+    expect(dialog.areRobustParametersValid()).toBeTrue();
+    dialog.robustNumTrees = 501;
+    expect(dialog.areRobustParametersValid()).toBeFalse();
+    dialog.robustNumTrees = 20;
+    dialog.robustTau = 0;
+    expect(dialog.areRobustParametersValid()).toBeFalse();
+    dialog.robustTau = 0.25;
+
+    await dialog.startTask();
+
+    expect(config.config.algorithms['drug-target']).toContain('robust');
+    expect(saved.parameters.seed).toBeUndefined();
+    expect(saved).toEqual({
+      algorithm: 'robust',
+      target: 'drug-target',
+      parameters: jasmine.objectContaining({
+        seeds: ['A1BG'],
+        input_network: {nodes: [node], edges: []},
+        alpha: 0.4,
+        beta: 0.85,
+        num_trees: 20,
+        tau: 0.25,
+        custom_edges: false,
+      }),
+    });
+
+    dialog.onSeedChange('7');
+    await dialog.startTask();
+    expect(saved.parameters.seed).toBe(7);
   });
 
   it('retains task context and custom settings when changing the identifier in the result menu', async () => {

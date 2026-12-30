@@ -304,6 +304,7 @@ export type AlgorithmType =
   | 'keypathwayminer'
   | 'multisteiner'
   | 'robust-bias-aware'
+  | 'robust'
   | 'closeness'
   | 'harmonic'
   | 'degree'
