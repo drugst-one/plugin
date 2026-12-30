@@ -16,6 +16,7 @@ export type AlgorithmType =
   | 'multisteiner'
   | 'robust-bias-aware'
   | 'robust'
+  | 'diamond'
   | 'closeness'
   | 'harmonic'
   | 'degree'
@@ -33,6 +34,7 @@ export const algorithmNames = {
   multisteiner: 'Multi-Steiner',
   'robust-bias-aware': 'ROBUST-bias-aware',
   robust: 'ROBUST',
+  diamond: 'DIAMOnD',
   closeness: 'Closeness Centrality',
   harmonic: 'Harmonic Centrality',
   degree: 'Degree Centrality',
@@ -63,6 +65,7 @@ export const KEYPATHWAYMINER: Algorithm = {slug: 'keypathwayminer', name: algori
 export const MULTISTEINER: Algorithm = {slug: 'multisteiner', name: algorithmNames.multisteiner};
 export const ROBUST_BIAS_AWARE: Algorithm = {slug: 'robust-bias-aware', name: algorithmNames['robust-bias-aware']};
 export const ROBUST: Algorithm = {slug: 'robust', name: algorithmNames.robust};
+export const DIAMOND: Algorithm = {slug: 'diamond', name: algorithmNames.diamond};
 export const PATHWAYENRICHMENT: Algorithm = {slug: 'pathway-enrichment', name: algorithmNames['pathway-enrichment']};
 export const LOUVAINCLUSTERING: Algorithm = { slug: 'louvain-clustering', name: algorithmNames['louvain-clustering'] };
 export const LEIDENCLUSTERING: Algorithm = { slug: 'leiden-clustering', name: algorithmNames['leiden-clustering'] };
@@ -655,7 +658,7 @@ export class AnalysisService {
       return false;
     }
 
-    if (algorithm === 'robust-bias-aware' || algorithm === 'robust') {
+    if (algorithm === 'robust-bias-aware' || algorithm === 'robust' || algorithm === 'diamond') {
       return algorithmParametersValid;
     } else {
       return true;

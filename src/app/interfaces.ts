@@ -305,6 +305,7 @@ export type AlgorithmType =
   | 'multisteiner'
   | 'robust-bias-aware'
   | 'robust'
+  | 'diamond'
   | 'closeness'
   | 'harmonic'
   | 'degree'

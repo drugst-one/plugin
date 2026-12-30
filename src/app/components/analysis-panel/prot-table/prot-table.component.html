@@ -97,6 +97,24 @@
               <p-sortIcon [field]="'properties.rank'"></p-sortIcon>
             </th>
           }
+          @if (hasDiamondRank()) {
+            <th [pSortableColumn]="'properties.diamondRank'">
+              DIAMOnD rank
+              <app-fa-solid-icon icon="info" style="font-size: 12px;"
+                pTooltip="The 1-based iteration order in which DIAMOnD added the protein to the disease module (1 = first added)."
+              [tooltipStyleClass]="'drgstn drgstn-tooltip drgstn-tooltip-top'" tooltipPosition="top"></app-fa-solid-icon>
+              <p-sortIcon [field]="'properties.diamondRank'"></p-sortIcon>
+            </th>
+          }
+          @if (hasDiamondPValue()) {
+            <th [pSortableColumn]="'properties.pHyper'">
+              DIAMOnD p-value
+              <app-fa-solid-icon icon="info" style="font-size: 12px;"
+                pTooltip="Hypergeometric connectivity p-value (p_hyper) at the iteration the protein was added by DIAMOnD. Lower p-values indicate stronger connectivity significance to the module."
+              [tooltipStyleClass]="'drgstn drgstn-tooltip drgstn-tooltip-top'" tooltipPosition="top"></app-fa-solid-icon>
+              <p-sortIcon [field]="'properties.pHyper'"></p-sortIcon>
+            </th>
+          }
           <th [pSortableColumn]="'isSeed'">
             Seed
             <p-sortIcon [field]="'isSeed'"></p-sortIcon>
@@ -171,6 +189,12 @@
                   }
                   @if (hasPathwayEnrichmentRank()) {
                     <td>{{ e.properties.rank}}</td>
+                  }
+                  @if (hasDiamondRank()) {
+                    <td>{{ getDiamondRank(e) ?? 'NA' }}</td>
+                  }
+                  @if (hasDiamondPValue()) {
+                    <td>{{ formatNumber(getDiamondPValue(e)) }}</td>
                   }
                   <td>
                     @if (e.isSeed) {

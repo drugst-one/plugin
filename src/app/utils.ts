@@ -411,6 +411,8 @@ export const downloadNodeAttributes = [
   'isSeed',
   'score',
   'rank',
+  'diamondRank',
+  'pHyper',
   'status',
   'groupName',
   'cluster',
@@ -584,20 +586,11 @@ export const downloadResultCSV = function (
   columns: string[],
   label: string = 'drugstone'
 ) {
-  const flattenedArray = array.map((el) => {
-    if ('properties' in el && typeof el.properties === 'object') {
-      const properties = el.properties;
-      Object.keys(properties).forEach((key) => {
-        el[key] = properties[key];
-      });
-      delete el.properties;
-    }
-    return el;
-  });
-  // test which columns occur in array elements, function should not fail if columns do not occur
+  const flattenedArray = array.map((el) => flattenNodePropertiesForExport(el));
+  // test which columns occur in any array element (e.g. seed nodes may lack algorithm-specific properties like diamondRank/pHyper)
   const headerColumns = [];
   columns.forEach((col) => {
-    if (col in array[0]) {
+    if (!headerColumns.includes(col) && flattenedArray.some((el) => el[col] !== undefined)) {
       headerColumns.push(col);
     }
   });
@@ -609,10 +602,11 @@ export const downloadResultCSV = function (
     const row = [];
     headerColumns.forEach((col) => {
       let value = el[col];
-      if (value instanceof Array) {
+      if (value === undefined || value === null) {
+        value = '';
+      } else if (value instanceof Array) {
         value = value.join('|');
-      }
-      if (!(typeof value == 'string' || value instanceof String)) {
+      } else if (!(typeof value == 'string' || value instanceof String)) {
         value = String(value);
       }
       if (value.includes(',')) {

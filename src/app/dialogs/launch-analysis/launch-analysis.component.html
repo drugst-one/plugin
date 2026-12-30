@@ -1157,10 +1157,10 @@
               <div class="field">
                 <label class="label" for="robust-bias-aware-numtrees">Number of Steiner trees</label>
                 <div class="control">
-                  <input id="robust-bias-aware-numtrees" class="input" type="number" step="1" min="1"
+                  <input id="robust-bias-aware-numtrees" class="input" type="number" step="1" min="1" max="100"
                     [(ngModel)]="robustBiasAwareNumTrees" />
                 </div>
-                <p class="has-text-info is-size-7">Must be a positive integer. Default: 30.</p>
+                <p class="has-text-info is-size-7">Positive integer up to 100. Default: 30.</p>
               </div>
               <div class="field">
                 <label class="label" for="robust-bias-aware-tau">Tau</label>
@@ -1275,10 +1275,10 @@
               <div class="field">
                 <label class="label" for="robust-numtrees">Number of Steiner trees</label>
                 <div class="control">
-                  <input id="robust-numtrees" class="input" type="number" step="1" min="1" max="500"
+                  <input id="robust-numtrees" class="input" type="number" step="1" min="1" max="100"
                     [(ngModel)]="robustNumTrees" />
                 </div>
-                <p class="has-text-info is-size-7">Positive integer up to 500. Default: 30.</p>
+                <p class="has-text-info is-size-7">Positive integer up to 100. Default: 30.</p>
               </div>
               <div class="field">
                 <label class="label" for="robust-tau">Tau</label>
@@ -1310,6 +1310,74 @@
               @if (!areRobustParametersValid()) {
                 <p class="has-text-danger is-size-7">
                   Enter valid values for all ROBUST parameters before launching.
+                </p>
+              }
+            </div>
+          }
+          @if (algorithm === 'diamond') {
+            <div>
+              <div class="box">
+                <article class="media">
+                  <div class="media-left">
+                    <app-fa-solid-icon icon="info"></app-fa-solid-icon>
+                  </div>
+                  <div class="media-content">
+                    <div class="content">
+                      <h6 class="is-6">About DIAMOnD</h6>
+                      <p>
+                        DIAMOnD (DIseAse MOdule Detection) iteratively expands a disease module from the selected seed
+                        proteins by ranking candidate neighbors using a hypergeometric connectivity significance test
+                        (<code>p_hyper</code>) and adding the most significantly connected protein at each step.
+                        <br>(S. D. Ghiassian, J. Menche, A.-L. Barabási: <em>A DIseAse MOdule Detection (DIAMOnD) Algorithm
+                        Derived from a Systematic Analysis of Connectivity Patterns of Disease Proteins in the Human Interactome</em>,
+                        <strong>PLOS Computational Biology 11(4)</strong>, April 2015,
+                        <a href="https://doi.org/10.1371/journal.pcbi.1004120" target="_blank" rel="noopener noreferrer">
+                          https://doi.org/10.1371/journal.pcbi.1004120</a>)
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="field">
+                <label class="label" for="diamond-n">Number of added nodes (n)</label>
+                <div class="control">
+                  <input id="diamond-n" class="input" type="number" step="1" min="1" max="250"
+                    [(ngModel)]="diamondN" />
+                </div>
+                <p class="has-text-info is-size-7">
+                  Number of new proteins iteratively added to the disease module. Integer in [1, 250]. Default: 50.
+                </p>
+              </div>
+              <div class="field">
+                <label class="label" for="diamond-alpha">Seed weight (alpha)</label>
+                <div class="control">
+                  <input id="diamond-alpha" class="input" type="number" step="1" min="1" max="100"
+                    [(ngModel)]="diamondAlpha" />
+                </div>
+                <p class="has-text-info is-size-7">
+                  Integer weight assigned to seed proteins in connectivity significance testing (1 = unweighted). Range: [1, 100]. Default: 1.
+                </p>
+              </div>
+              @if (drugstoneConfig.config.customEdges.selectable) {
+                <div class="field">
+                  <label class="label">Include all displayed edges</label>
+                  <app-toggle
+                    textOn="Include"
+                    textOff="Ignore"
+                    tooltipOn="Use all edges from the visualized network and the Drugst.One database."
+                    tooltipOff="Use only Drugst.One edges."
+                    [(value)]="diamondCustomEdges"
+                  >
+                  </app-toggle>
+                  <p class="has-text-info is-size-7">
+                    Include PPI edges from displayed network in the algorithms or
+                    use only edges from the Drugst.One database.
+                  </p>
+                </div>
+              }
+              @if (!areDiamondParametersValid()) {
+                <p class="has-text-danger is-size-7">
+                  Enter valid values for all DIAMOnD parameters before launching.
                 </p>
               }
             </div>
