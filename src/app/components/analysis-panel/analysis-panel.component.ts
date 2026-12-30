@@ -787,15 +787,16 @@ export class AnalysisPanelComponent implements OnInit, OnChanges, AfterViewInit 
                 protein.rank = diamondRank;
               });
             } else {
-            this.tableProteins.sort((a, b) => b.score - a.score);
-            this.rankTable(this.tableProteins);
+              this.tableProteins.sort((a, b) => b.score - a.score);
+              this.rankTable(this.tableProteins);
             }
             this.syncAlgorithmScoreProperties();
 
-            this.tableHasScores = ['trustrank', 'closeness', 'harmonic', 'degree', 'betweenness', 'quick', 'super', 'robust-bias-aware', 'robust']
+            this.tableHasScores = ['trustrank', 'closeness', 'harmonic', 'degree', 'betweenness', 'quick', 'super', 'robust-bias-aware', 'robust', 'diamond']
               .indexOf(this.task.info.algorithm) !== -1;
             if (this.tableHasScores) {
-              this.toggleNormalization(true);
+              // Keep raw p_hyper p-values unnormalized for DIAMOnD so dividing by max p-value does not distort significance.
+              this.toggleNormalization(this.task.info.algorithm !== 'diamond');
             }
             // TODO: is this necessary?
             // analysisNetwork.networkInternal.setData({nodes: undefined, edge: undefined});

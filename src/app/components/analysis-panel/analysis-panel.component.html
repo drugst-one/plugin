@@ -881,7 +881,7 @@
                                     <span>Download</span>
                                   </button>
                                 </div>
-                                @if (tableHasScores && task.info.target !== 'drug') {
+                                @if (tableHasScores && task.info.target !== 'drug' && task.info.algorithm !== 'diamond') {
                                   <div
                                     class="field has-addons is-pulled-right m-1"
                                     >
