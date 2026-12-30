@@ -1027,8 +1027,16 @@ export class AnalysisPanelComponent implements OnInit, OnChanges, AfterViewInit 
       }
     });
 
-    if ('score' in data[0]) {
+    if (data.length > 0 && 'score' in data[0]) {
       data = data.sort((a, b) => b['score'] - a['score']);
+    } else if (this.task?.info?.algorithm === 'diamond') {
+      data = data.sort((a, b) => {
+        const rankA = typeof a.properties?.diamondRank === 'number' ? a.properties.diamondRank
+          : (typeof a.properties?.diamond_rank === 'number' ? a.properties.diamond_rank : Number.POSITIVE_INFINITY);
+        const rankB = typeof b.properties?.diamondRank === 'number' ? b.properties.diamondRank
+          : (typeof b.properties?.diamond_rank === 'number' ? b.properties.diamond_rank : Number.POSITIVE_INFINITY);
+        return rankA - rankB;
+      });
     }
 
     const filename = downloadResultCSV(data, downloadNodeAttributes, `drugstone_${view}`);
